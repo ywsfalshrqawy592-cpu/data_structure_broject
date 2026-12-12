@@ -1,3 +1,14 @@
 package structures;
 
-/** Linked-list node for a cart line. */
+import models.CartItem;
+
+public class CartNode {
+
+    CartItem data;
+    CartNode next;
+
+    public CartNode(CartItem data) {
+        this.data = data;
+        this.next = null;
+    }
+}

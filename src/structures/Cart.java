@@ -34,13 +34,12 @@ public class Cart {
         CartItem existing = findItem(productId);
 
         if (existing != null) {
-            int newQuantity = existing.getQuantity() + quantity;
-
-            if (newQuantity > availableStock) {
+            if (existing.getQuantity() > availableStock
+                    || quantity > availableStock - existing.getQuantity()) {
                 return false;
             }
 
-            existing.setQuantity(newQuantity);
+            existing.setQuantity(existing.getQuantity() + quantity);
             return true;
         }
 
@@ -113,6 +112,16 @@ public class Cart {
 
     public int count() {
         return size;
+    }
+
+    /** Number of distinct product lines in the cart. */
+    public int size() {
+        return size;
+    }
+
+    /** Read-only traversal entry point for checkout validation and snapshots. */
+    public CartNode getHead() {
+        return head;
     }
 
     public void display() {

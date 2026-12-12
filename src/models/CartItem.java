@@ -1,7 +1,6 @@
 package models;
 
 /** Cart line model; implementation owned by the cart module. */
-package models;
 
 public class CartItem {
 
@@ -9,6 +8,8 @@ public class CartItem {
     private int quantity;
 
     public CartItem(int productId, int quantity) {
+        if (productId <= 0) throw new IllegalArgumentException("Product ID must be positive.");
+        if (quantity <= 0) throw new IllegalArgumentException("Quantity must be positive.");
         this.productId = productId;
         this.quantity = quantity;
     }
@@ -22,6 +23,7 @@ public class CartItem {
     }
 
     public void setQuantity(int quantity) {
+        if (quantity <= 0) throw new IllegalArgumentException("Quantity must be positive.");
         this.quantity = quantity;
     }
 }

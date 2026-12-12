@@ -11,4 +11,12 @@ public class CartNode {
         this.data = data;
         this.next = null;
     }
+
+    public CartItem getItem() {
+        return data;
+    }
+
+    public CartNode getNext() {
+        return next;
+    }
 }

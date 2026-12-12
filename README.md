@@ -2,7 +2,7 @@
 
 Java console application for a manually implemented e-commerce data-structures project.
 
-## Planned source layout
+## Source layout
 
 ```text
 src/
@@ -18,4 +18,13 @@ See the team's task distribution document for ownership, method contracts, and p
 
 ## Current status
 
-The `src/Member9/` directory contains the current UI contribution. It is still a UI scaffold: menu actions print integration placeholders and are not wired to application services yet. The target package layout above is initialized for the team's implementation and integration work.
+The console entry point creates a shared `core.Store` and passes its services to the admin and customer menus. The store starts empty. The project uses arrays and linked nodes for its required data structures.
+
+## Build and run checks
+
+Compile the application and its integration checks, then run the checks:
+
+```sh
+javac -d out $(find src tests -name '*.java' -print)
+java -ea -cp out ProjectIntegrationTests
+```

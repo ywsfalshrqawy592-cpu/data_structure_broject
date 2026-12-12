@@ -1,3 +1,11 @@
 package structures;
 
-/** Linked node for recently viewed product IDs. */
+public class StackNode {
+    int productId;
+    StackNode next;
+
+    public StackNode(int productId) {
+        this.productId = productId;
+        this.next = null;
+    }
+}
